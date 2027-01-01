@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'DestruicaoCaotica-com-icone.zip'
+      - 'DestruicaoCaotica-com-icone(1).zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
 
       - name: Preparar projeto
         run: |
-          unzip DestruicaoCaotica-com-icone.zip -d android-project
+          unzip DestruicaoCaotica-com-icone.(1)zip -d android-project
 
       - name: Compilar APK
         run: |
