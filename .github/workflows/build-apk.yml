@@ -38,7 +38,7 @@ jobs:
 
       - name: Preparar projeto
         run: |
-          unzip DestruicaoCaotica-com-icone.(1)zip -d android-project
+          unzip DestruicaoCaotica-com-icone(1).zip -d android-project
 
       - name: Compilar APK
         run: |
