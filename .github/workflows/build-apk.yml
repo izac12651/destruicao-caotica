@@ -42,7 +42,7 @@ jobs:
 
       - name: Compilar APK
         run: |
-          cd android-project
+          cd android
           gradle --no-daemon assembleDebug
 
       - name: Disponibilizar APK
