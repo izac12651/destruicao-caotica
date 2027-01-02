@@ -1,12 +1,15 @@
 
-name: Build Destruicao Caotica APK
+name: Compilar Destruição Caótica APK
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'DestruicaoCaotica-corrigido.zip'
-      - '.github/workflows/build-apk.yml'
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -16,38 +19,39 @@ jobs:
       - name: Baixar arquivos
         uses: actions/checkout@v4
 
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: 'platform-tools'
-
-      - name: Aceitar licenças Android
-        run: yes | sdkmanager --licenses || true
-
-      - name: Instalar componentes Android
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Instalar Android SDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Preparar projeto
         run: |
-          unzip DestruicaoCaotica-corrigido.zip -d android-project
+          unzip -o DestruicaoCaotica-corrigido.zip -d .
+          npm install
+          npx cap add android
+          npx cap sync android
 
       - name: Compilar APK
         run: |
           cd android
-          gradle --no-daemon assembleDebug
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: Destruicao-Caotica-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           retention-days: 30
