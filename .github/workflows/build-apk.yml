@@ -1,5 +1,5 @@
 
-name: Compilar Destruição Caótica APK
+name: Compilar Destruicao Caotica APK
 
 on:
   workflow_dispatch:
@@ -31,8 +31,13 @@ jobs:
           java-version: '21'
 
       - name: Instalar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Aceitar licencas Android
+        run: yes | sdkmanager --licenses
+
+      - name: Instalar componentes Android
         run: |
-          yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Preparar projeto
