@@ -1,3 +1,4 @@
+
 name: Compilar Destruicao Caotica APK
 
 on:
@@ -34,10 +35,15 @@ jobs:
           accept-android-sdk-licenses: true
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
-      - name: Instalar dependencias do jogo
+      - name: Instalar dependencias
         run: npm install
 
-      - name: Criar e sincronizar projeto Android
+      - name: Preparar arquivos do jogo
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: Criar e sincronizar Android
         run: |
           npx cap add android
           npx cap sync android
